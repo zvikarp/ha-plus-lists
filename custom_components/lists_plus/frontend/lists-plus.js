@@ -289,7 +289,7 @@
     reminder_delivery_review: "\u05D9\u05E9 \u05DC\u05D1\u05D3\u05D5\u05E7 \u05D0\u05EA \u05D4\u05E9\u05DC\u05D9\u05D7\u05D4. \u05E2\u05E8\u05DB\u05D5 \u05D5\u05E9\u05DE\u05E8\u05D5 \u05DB\u05D3\u05D9 \u05DC\u05E0\u05E1\u05D5\u05EA \u05E9\u05D5\u05D1."
   };
 
-  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/dom.js
+  // node_modules/@ha-plus/ui/src/dom.js
   function el(tag, text, className) {
     const node = document.createElement(tag);
     if (text !== void 0) node.textContent = text;
@@ -315,7 +315,7 @@
     return node;
   }
 
-  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/native.js
+  // node_modules/@ha-plus/ui/src/native.js
   function actionButton(label, handler, disabled = false, appearance = "plain") {
     const modern = Boolean(customElements.get("ha-button"));
     const node = el(modern ? "ha-button" : "mwc-button", label);
@@ -368,7 +368,7 @@
     return form;
   }
 
-  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/styles.js
+  // node_modules/@ha-plus/ui/src/styles.js
   var panelHeaderStyles = `
   .ha-plus-header {
     position: sticky;
@@ -822,7 +822,7 @@
   }
 `;
 
-  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/preferences.js
+  // node_modules/@ha-plus/ui/src/preferences.js
   function haContext() {
     if (typeof window === "undefined") return void 0;
     try {
@@ -876,7 +876,7 @@
     }).format(date);
   }
 
-  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/translations/en.json
+  // node_modules/@ha-plus/ui/src/translations/en.json
   var en_default2 = {
     save: "Save",
     cancel: "Cancel",
@@ -898,7 +898,7 @@
     component_load_failed: "Home Assistant could not load {component}. Reload and try again."
   };
 
-  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/localize.js
+  // node_modules/@ha-plus/ui/src/localize.js
   var nativeKeys = {
     save: "ui.common.save",
     cancel: "ui.common.cancel",
@@ -924,7 +924,7 @@
     });
   }
 
-  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/ha-actions.js
+  // node_modules/@ha-plus/ui/src/ha-actions.js
   function integrationUrl(domain, add = false) {
     if (!/^[a-z0-9_]+$/.test(domain)) throw new TypeError("Invalid integration domain");
     return add ? `/config/integrations/dashboard/add?domain=${domain}` : `/config/integrations/integration/${domain}`;
@@ -949,7 +949,7 @@
     view.dispatchEvent(new view.CustomEvent("location-changed", { detail: { replace: false } }));
   }
 
-  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/collection-layout.js
+  // node_modules/@ha-plus/ui/src/collection-layout.js
   var collectionLayoutStyles = `
   .ha-plus-collection-layout {
     --ha-plus-collection-header-height: var(--header-height, 56px);
@@ -1024,7 +1024,7 @@
     return control;
   }
 
-  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/collections.js
+  // node_modules/@ha-plus/ui/src/collections.js
   var collectionStyles = `${appStyles}${collectionLayoutStyles}
 
   :host {
@@ -1296,7 +1296,7 @@
   }
 `;
 
-  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/loader.js
+  // node_modules/@ha-plus/ui/src/loader.js
   var nativeComponents;
   async function loadNativeComponents(host) {
     const required = ["ha-form", "ha-checkbox", "ha-dialog", "ha-icon-button"];
@@ -1342,7 +1342,7 @@
     await nativeComponents;
   }
 
-  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/footer.js
+  // node_modules/@ha-plus/ui/src/footer.js
   var footerStyles = `
   .ha-plus-footer {
     display: flex;
@@ -1379,7 +1379,7 @@
     return footer;
   }
 
-  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/index.js
+  // node_modules/@ha-plus/ui/src/index.js
   /*! @ha-plus/ui v0.3.3 | MIT | Copyright (c) 2026 HA+ contributors | https://github.com/zvikarp/ha-plus-packages/blob/main/LICENSE */
   function panelHeader(title, { hass, narrow, actions = [], subtitle, domain, iconUrl, onRefresh, refreshing = false } = {}) {
     const header = el("header", void 0, "ha-plus-header");
