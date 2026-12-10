@@ -346,11 +346,13 @@ class ListsView extends HTMLElement {
     control?.focus();
   }
 
-  _selectList(id) {
+  _selectList(id, mobile = false) {
+    if (this._busy || id === this._selected) return;
     this._selected = id;
     this._filter = { search: "", tag: "", person: "" };
     this._newItem = "";
     this._render();
+    this.shadowRoot.querySelector(mobile ? "#list-navigation" : '.list-button[aria-current="page"]')?.focus();
   }
 
   set panel(value) {
@@ -382,7 +384,8 @@ class ListsView extends HTMLElement {
     const nav = el("nav", undefined, "ha-plus-collection-nav");
     nav.setAttribute("aria-label", this._t("to_do_lists"));
     const items = el("div", undefined, "ha-plus-collection-items");
-    for (const group of [...new Set(lists.map(list => list.metadata.group || "Ungrouped"))].sort()) {
+    const groups = [...new Set(lists.map(list => list.metadata.group || "Ungrouped"))].sort();
+    for (const group of groups) {
       items.append(el("h2", group));
       for (const list of lists.filter(list => (list.metadata.group || "Ungrouped") === group)) {
         const choose = el("button", undefined, "list-button ha-plus-collection-item");
@@ -406,9 +409,26 @@ class ListsView extends HTMLElement {
     }
     const body = el("div", undefined, "ha-plus-collection-body");
     const mobile = el("div", undefined, "ha-plus-collection-mobile");
+    mobile.hidden = lists.length <= 1 && !canCreate;
     if (lists.length > 1) {
-      const choices = lists.map(list => [list.id, list.metadata.group ? `${list.metadata.group} · ${list.name}` : list.name]);
-      mobile.append(nativeForm(this._hass, [{ ...selectField("list", "To-do list", options(choices)), required: true }], { list: this._selected }, data => this._selectList(data.list)));
+      const label = el("label", this._t("to_do_lists"));
+      label.htmlFor = "list-navigation";
+      const picker = el("select");
+      picker.id = label.htmlFor;
+      picker.disabled = this._busy;
+      for (const group of groups) {
+        const choices = el("optgroup");
+        choices.label = group;
+        for (const list of lists.filter(list => (list.metadata.group || "Ungrouped") === choices.label)) {
+          const option = el("option", list.name);
+          option.value = list.id;
+          option.selected = list.id === this._selected;
+          choices.append(option);
+        }
+        picker.append(choices);
+      }
+      picker.addEventListener("change", () => this._selectList(picker.value, true));
+      mobile.append(label, picker);
     }
     if (canCreate) mobile.append(this._createButton("create-list-mobile"));
     body.append(mobile);

@@ -289,7 +289,7 @@
     reminder_delivery_review: "\u05D9\u05E9 \u05DC\u05D1\u05D3\u05D5\u05E7 \u05D0\u05EA \u05D4\u05E9\u05DC\u05D9\u05D7\u05D4. \u05E2\u05E8\u05DB\u05D5 \u05D5\u05E9\u05DE\u05E8\u05D5 \u05DB\u05D3\u05D9 \u05DC\u05E0\u05E1\u05D5\u05EA \u05E9\u05D5\u05D1."
   };
 
-  // node_modules/@ha-plus/ui/src/dom.js
+  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/dom.js
   function el(tag, text, className) {
     const node = document.createElement(tag);
     if (text !== void 0) node.textContent = text;
@@ -315,7 +315,7 @@
     return node;
   }
 
-  // node_modules/@ha-plus/ui/src/native.js
+  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/native.js
   function actionButton(label, handler, disabled = false, appearance = "plain") {
     const modern = Boolean(customElements.get("ha-button"));
     const node = el(modern ? "ha-button" : "mwc-button", label);
@@ -368,7 +368,7 @@
     return form;
   }
 
-  // node_modules/@ha-plus/ui/src/styles.js
+  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/styles.js
   var panelHeaderStyles = `
   .ha-plus-header {
     position: sticky;
@@ -822,7 +822,7 @@
   }
 `;
 
-  // node_modules/@ha-plus/ui/src/preferences.js
+  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/preferences.js
   function haContext() {
     if (typeof window === "undefined") return void 0;
     try {
@@ -876,7 +876,7 @@
     }).format(date);
   }
 
-  // node_modules/@ha-plus/ui/src/translations/en.json
+  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/translations/en.json
   var en_default2 = {
     save: "Save",
     cancel: "Cancel",
@@ -898,7 +898,7 @@
     component_load_failed: "Home Assistant could not load {component}. Reload and try again."
   };
 
-  // node_modules/@ha-plus/ui/src/localize.js
+  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/localize.js
   var nativeKeys = {
     save: "ui.common.save",
     cancel: "ui.common.cancel",
@@ -924,7 +924,7 @@
     });
   }
 
-  // node_modules/@ha-plus/ui/src/ha-actions.js
+  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/ha-actions.js
   function integrationUrl(domain, add = false) {
     if (!/^[a-z0-9_]+$/.test(domain)) throw new TypeError("Invalid integration domain");
     return add ? `/config/integrations/dashboard/add?domain=${domain}` : `/config/integrations/integration/${domain}`;
@@ -949,7 +949,7 @@
     view.dispatchEvent(new view.CustomEvent("location-changed", { detail: { replace: false } }));
   }
 
-  // node_modules/@ha-plus/ui/src/collection-layout.js
+  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/collection-layout.js
   var collectionLayoutStyles = `
   .ha-plus-collection-layout {
     --ha-plus-collection-header-height: var(--header-height, 56px);
@@ -1024,7 +1024,7 @@
     return control;
   }
 
-  // node_modules/@ha-plus/ui/src/collections.js
+  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/collections.js
   var collectionStyles = `${appStyles}${collectionLayoutStyles}
 
   :host {
@@ -1296,7 +1296,7 @@
   }
 `;
 
-  // node_modules/@ha-plus/ui/src/loader.js
+  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/loader.js
   var nativeComponents;
   async function loadNativeComponents(host) {
     const required = ["ha-form", "ha-checkbox", "ha-dialog", "ha-icon-button"];
@@ -1342,7 +1342,7 @@
     await nativeComponents;
   }
 
-  // node_modules/@ha-plus/ui/src/footer.js
+  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/footer.js
   var footerStyles = `
   .ha-plus-footer {
     display: flex;
@@ -1379,7 +1379,7 @@
     return footer;
   }
 
-  // node_modules/@ha-plus/ui/src/index.js
+  // ../../../../Users/zvikarp/.codex/worktrees/ha-plus-mobile/ha-plus-lists/node_modules/@ha-plus/ui/src/index.js
   /*! @ha-plus/ui v0.3.3 | MIT | Copyright (c) 2026 HA+ contributors | https://github.com/zvikarp/ha-plus-packages/blob/main/LICENSE */
   function panelHeader(title, { hass, narrow, actions = [], subtitle, domain, iconUrl, onRefresh, refreshing = false } = {}) {
     const header = el("header", void 0, "ha-plus-header");
@@ -1757,11 +1757,13 @@
       const control = [...this.shadowRoot.querySelectorAll("[data-focus]")].find((node) => node.dataset.focus === this._returnFocus);
       control?.focus();
     }
-    _selectList(id) {
+    _selectList(id, mobile = false) {
+      if (this._busy || id === this._selected) return;
       this._selected = id;
       this._filter = { search: "", tag: "", person: "" };
       this._newItem = "";
       this._render();
+      this.shadowRoot.querySelector(mobile ? "#list-navigation" : '.list-button[aria-current="page"]')?.focus();
     }
     set panel(value) {
       this._panel = value;
@@ -1794,7 +1796,8 @@
       const nav = el("nav", void 0, "ha-plus-collection-nav");
       nav.setAttribute("aria-label", this._t("to_do_lists"));
       const items = el("div", void 0, "ha-plus-collection-items");
-      for (const group of [...new Set(lists.map((list) => list.metadata.group || "Ungrouped"))].sort()) {
+      const groups = [...new Set(lists.map((list) => list.metadata.group || "Ungrouped"))].sort();
+      for (const group of groups) {
         items.append(el("h2", group));
         for (const list of lists.filter((list2) => (list2.metadata.group || "Ungrouped") === group)) {
           const choose = el("button", void 0, "list-button ha-plus-collection-item");
@@ -1818,9 +1821,26 @@
       }
       const body = el("div", void 0, "ha-plus-collection-body");
       const mobile = el("div", void 0, "ha-plus-collection-mobile");
+      mobile.hidden = lists.length <= 1 && !canCreate;
       if (lists.length > 1) {
-        const choices = lists.map((list) => [list.id, list.metadata.group ? `${list.metadata.group} \xB7 ${list.name}` : list.name]);
-        mobile.append(nativeForm(this._hass, [{ ...selectField("list", "To-do list", options(choices)), required: true }], { list: this._selected }, (data) => this._selectList(data.list)));
+        const label = el("label", this._t("to_do_lists"));
+        label.htmlFor = "list-navigation";
+        const picker = el("select");
+        picker.id = label.htmlFor;
+        picker.disabled = this._busy;
+        for (const group of groups) {
+          const choices = el("optgroup");
+          choices.label = group;
+          for (const list of lists.filter((list2) => (list2.metadata.group || "Ungrouped") === choices.label)) {
+            const option = el("option", list.name);
+            option.value = list.id;
+            option.selected = list.id === this._selected;
+            choices.append(option);
+          }
+          picker.append(choices);
+        }
+        picker.addEventListener("change", () => this._selectList(picker.value, true));
+        mobile.append(label, picker);
       }
       if (canCreate) mobile.append(this._createButton("create-list-mobile"));
       body.append(mobile);
