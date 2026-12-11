@@ -372,6 +372,18 @@ test("bulk capture reviews duplicate rows and saves selected immutable commands"
   panel.remove();
 });
 
+test("the mobile picker switches lists and updates the sidebar selection", async () => {
+  const data = snapshot();
+  data.lists.push({ ...data.lists[0], id: "other", name: "Errands", entity_id: "todo.errands", items: [] });
+  const { panel, window } = await setup(data);
+  const root = panel.shadowRoot;
+  const picker = root.querySelector("#list-navigation");
+  picker.querySelector('option[value="other"]').selected = true;
+  picker.dispatchEvent(new window.Event("change"));
+  assert.equal(root.querySelector(".card-header h2").textContent, "Errands");
+  assert.match(root.querySelector('.list-button[aria-current="page"]').textContent, /Errands/);
+});
+
 test("reminder setup exposes Home Assistant targets and blocks non-admin creation", async () => {
   const data = snapshot(); data.reminders_version=1; data.admin=false;
   data.reminder_options={notifications:["persistent_notification.create"],zones:[]};
