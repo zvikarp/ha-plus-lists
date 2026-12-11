@@ -296,7 +296,7 @@ test('panel and dashboard card use only the shared collection stylesheet', async
   for (const tag of ['lists-plus-panel', 'lists-plus-card']) {
     const { panel } = await setup(snapshot(), false, tag);
     assert.equal([...panel.shadowRoot.children].filter(node => node.localName === 'style').length, 1);
-    assert.equal(panel.shadowRoot.querySelector('style').textContent, collectionStyles);
+    assert.ok(panel.shadowRoot.querySelector('style').textContent.startsWith(collectionStyles));
     assert.equal(panel.shadowRoot.querySelector('[style]'), null);
   }
 });

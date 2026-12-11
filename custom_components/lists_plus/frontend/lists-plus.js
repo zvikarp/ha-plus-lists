@@ -1415,6 +1415,10 @@
   window.customIcons["lists-plus"] = {
     getIcon: async (name) => name === "logo" ? { path: LOGO_PATH, viewBox: "0 0 513 512" } : void 0
   };
+  var listStyles = `${collectionStyles}
+  .content { max-width: none; }
+  .list-detail > section + section { border-block-start: 1px solid var(--divider-color); }
+`;
   function selectField(name, label, choices) {
     return {
       name,
@@ -1796,10 +1800,10 @@
       const nav = el("nav", void 0, "ha-plus-collection-nav");
       nav.setAttribute("aria-label", this._t("to_do_lists"));
       const items = el("div", void 0, "ha-plus-collection-items");
-      const groups = [...new Set(lists.map((list) => list.metadata.group || "Ungrouped"))].sort();
+      const groups = [...new Set(lists.map((list) => list.metadata.group || ""))].sort();
       for (const group of groups) {
-        items.append(el("h2", group));
-        for (const list of lists.filter((list2) => (list2.metadata.group || "Ungrouped") === group)) {
+        if (group) items.append(el("h2", group));
+        for (const list of lists.filter((list2) => (list2.metadata.group || "") === group)) {
           const choose = el("button", void 0, "list-button ha-plus-collection-item");
           choose.type = "button";
           choose.disabled = this._busy;
@@ -1829,15 +1833,15 @@
         picker.id = label.htmlFor;
         picker.disabled = this._busy;
         for (const group of groups) {
-          const choices = el("optgroup");
-          choices.label = group;
-          for (const list of lists.filter((list2) => (list2.metadata.group || "Ungrouped") === choices.label)) {
+          const choices = group ? el("optgroup") : picker;
+          if (group) choices.label = group;
+          for (const list of lists.filter((list2) => (list2.metadata.group || "") === group)) {
             const option = el("option", list.name);
             option.value = list.id;
             option.selected = list.id === this._selected;
             choices.append(option);
           }
-          picker.append(choices);
+          if (group) picker.append(choices);
         }
         picker.addEventListener("change", () => this._selectList(picker.value, true));
         mobile.append(label, picker);
@@ -1856,7 +1860,7 @@
       if (!this._componentsReady || !this._data) {
         content.append(el("p", this._t("loading_your_lists"), "empty"));
       } else if (!lists.length) {
-        const empty = el("ha-card");
+        const empty = el("section");
         const description = el("div", void 0, "empty");
         description.append(el("h2", this._t("no_to_do_lists")), el("p", this._t("create_a_list_with_local_to_do_or_connect_another_to_do_provider")));
         const link = el("a", this._t("open_integrations"));
@@ -1874,12 +1878,12 @@
       }));
       main.append(nav, body);
       frame.append(main);
-      root.replaceChildren(el("style", collectionStyles), frame);
+      root.replaceChildren(el("style", listStyles), frame);
       if (this._editor) root.append(this._dialog());
     }
     _list(list) {
       const content = el("section", void 0, "content");
-      const card = el(this._config ? "ha-card" : "section");
+      const card = el("div", void 0, "list-detail");
       const heading = el("div", void 0, "card-header");
       heading.append(el("h2", list.name));
       const filters = iconButton(this._t("filter_items"), "mdi:filter-variant", () => {
@@ -1887,7 +1891,7 @@
         this._render();
       });
       filters.selected = Boolean(this._showFilters);
-      const settings = iconButton(this._t("list_settings"), "mdi:dots-vertical", () => this._open({ type: "list", list }), !list.can_edit);
+      const settings = iconButton(this._t("list_settings"), "mdi:pencil", () => this._open({ type: "list", list }), !list.can_edit);
       settings.dataset.focus = "settings";
       heading.append(filters, settings);
       card.append(heading);
